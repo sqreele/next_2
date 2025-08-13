@@ -94,8 +94,7 @@ const CreateJobForm: React.FC<{ onJobCreated?: () => void }> = ({ onJobCreated }
 
   const fetchData = useCallback(async () => {
     if (!session?.user?.accessToken) return;
-    const headers = { Authorization: `Bearer ${session.user.accessToken}` };
-
+    
     try {
       setError(null);
       if (!selectedProperty) {
@@ -103,8 +102,8 @@ const CreateJobForm: React.FC<{ onJobCreated?: () => void }> = ({ onJobCreated }
         return;
       }
       const [roomsResponse, topicsResponse] = await Promise.all([
-        axios.get(`${API_BASE_URL}/api/rooms/?property_id=${selectedProperty}`, { headers }),
-        axios.get(`${API_BASE_URL}/api/topics/`, { headers }),
+        axios.get(`/api/rooms/?property=${selectedProperty}`),
+        axios.get(`/api/topics/`),
       ]);
 
       if (!Array.isArray(roomsResponse.data)) throw new Error('Invalid rooms data');

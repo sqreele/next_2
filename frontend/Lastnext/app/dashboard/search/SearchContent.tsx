@@ -81,7 +81,7 @@ export default function SearchContent() {
         // Fetch rooms with proper error handling
         let roomsData: Room[] = [];
         try {
-          const roomsRes = await fetch('/api/rooms', { headers });
+          const roomsRes = await fetch(`/api/rooms${selectedProperty ? `?property=${encodeURIComponent(selectedProperty)}` : ''}`, { headers });
           if (roomsRes.ok) {
             roomsData = await roomsRes.json();
             // Ensure we have an array

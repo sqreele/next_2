@@ -153,9 +153,9 @@ const CreateJobButton: React.FC<CreateJobButtonProps> = ({ propertyId, onJobCrea
       const headers = { Authorization: `Bearer ${session?.user?.accessToken}` };
       // Fetch rooms *for the specific property* and all topics
       const [roomsResponse, topicsResponse] = await Promise.all([
-        // Update rooms URL to filter by property
-        axiosInstance.get(`/api/rooms/?property=${currentPropertyId}`, { headers }),
-        axiosInstance.get('/api/topics/', { headers }) // Topics likely aren't property-specific
+        // Update rooms URL to filter by property and go through Next.js API route
+        axios.get(`/api/rooms/?property=${currentPropertyId}`),
+        axios.get('/api/topics/') // Topics likely aren't property-specific
       ]);
       console.log(`Workspaceed rooms for property ${currentPropertyId}:`, roomsResponse.data);
       console.log('Fetched topics:', topicsResponse.data);
