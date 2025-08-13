@@ -533,6 +533,7 @@ class MachineViewSet(viewsets.ModelViewSet):
 class RoomViewSet(viewsets.ModelViewSet):
     permission_classes = [IsAuthenticated]
     serializer_class = RoomSerializer
+    queryset = Room.objects.all()
 
     def get_queryset(self):
         """
