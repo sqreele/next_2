@@ -10,7 +10,7 @@ interface LazyImageProps {
 
 export const LazyImage: React.FC<LazyImageProps> = ({ src, alt, className }) => {
   // Check if this is a URL from our own domain
-  const isOwnDomain = src.includes('pmcs.site');
+  const isOwnDomain = src.includes('pmcs.site') || src.includes('django-backend');
   
   return (
     <Image
@@ -22,7 +22,7 @@ export const LazyImage: React.FC<LazyImageProps> = ({ src, alt, className }) => 
       sizes="100vw" // Adjust based on layout
       style={{ width: '100%', height: 'auto' }} // Responsive
       loading="lazy"
-      unoptimized={isOwnDomain} // Skip optimization for our own domain
+      unoptimized={isOwnDomain} // Skip optimization for our own/internal domains
       onError={() => console.error(`Failed to load image: ${src}`)} // Debug
     />
   );
