@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { useProperty } from "@/app/lib/PropertyContext";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/app/components/ui/tabs";
 import JobList from "@/app/components/jobs/jobList";
 import { Job, Property, TabValue } from "@/app/lib/types";
@@ -41,21 +40,11 @@ const tabConfig = [
 export default function JobsContent({ jobs, properties, selectedRoom, onRoomFilter }: JobsContentProps) {
   const [currentTab, setCurrentTab] = useState<TabValue>("all");
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
-  const { selectedProperty } = useProperty();
 
   const filteredJobs = useMemo(() => {
     if (!Array.isArray(jobs)) return [];
     
     let filtered = jobs as ExtendedJob[]; // Cast to the extended type
-    
-    // Property filtering
-    if (selectedProperty) {
-      filtered = filtered.filter(job => 
-        job.profile_image?.properties?.some(
-          prop => String(prop.property_id) === selectedProperty
-        )
-      );
-    }
     
     // Room filtering
     if (selectedRoom) {
@@ -96,7 +85,7 @@ export default function JobsContent({ jobs, properties, selectedRoom, onRoomFilt
       default:
         return filtered;
     }
-  }, [jobs, currentTab, selectedProperty, selectedRoom]);
+  }, [jobs, currentTab, selectedRoom]);
 
   const sortedJobs = useMemo(() => {
     return [...filteredJobs].sort((a, b) => 
