@@ -36,6 +36,8 @@ router.register(r'machines', views.MachineViewSet, basename='machine')
 urlpatterns = [
     # Include API routes under the 'api/' path
     path('api/', include(router.urls)),
+    # Also expose the same router under versioned 'api/v1/' path for compatibility
+    path('api/v1/', include(router.urls)),
     
     # Authentication endpoints
     path('api/token/', TokenObtainPairView.as_view(), name='token_obtain_pair'),
