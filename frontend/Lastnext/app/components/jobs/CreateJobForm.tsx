@@ -21,6 +21,7 @@ import { useJob } from '@/app/lib/JobContext';
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
 const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
+const MAX_TOTAL_UPLOAD_SIZE = 9.5 * 1024 * 1024; // ~9.5MB to stay under 10MB limits
 
 interface FormValues {
   description: string;
@@ -60,6 +61,11 @@ const validationSchema = Yup.object().shape({
         .test('fileType', 'Only image files allowed', (value) => !value || !(value instanceof File) || value.type.startsWith('image/'))
     )
     .min(1, 'At least one image is required')
+    .test('totalSize', 'Total images size exceeds 9.5MB', (files) => {
+      if (!files || files.length === 0) return false;
+      const totalSize = files.reduce((sum, f) => sum + (f instanceof File ? f.size : 0), 0);
+      return totalSize <= MAX_TOTAL_UPLOAD_SIZE;
+    })
     .required('At least one image is required'),
   is_defective: Yup.boolean().default(false),
   is_preventivemaintenance: Yup.boolean().default(false),
@@ -102,8 +108,12 @@ const CreateJobForm: React.FC<{ onJobCreated?: () => void }> = ({ onJobCreated }
         return;
       }
       const [roomsResponse, topicsResponse] = await Promise.all([
-        axios.get(`/api/rooms/?property=${selectedProperty}`),
-        axios.get(`/api/topics/`),
+        axios.get(`/internal-api/api/rooms/?property=${selectedProperty}` , {
+          headers: { Authorization: `Bearer ${session.user.accessToken}` },
+        }),
+        axios.get(`/internal-api/api/topics/`, {
+          headers: { Authorization: `Bearer ${session.user.accessToken}` },
+        }),
       ]);
 
       if (!Array.isArray(roomsResponse.data)) throw new Error('Invalid rooms data');
@@ -137,10 +147,13 @@ const CreateJobForm: React.FC<{ onJobCreated?: () => void }> = ({ onJobCreated }
 
   const validateFiles = (files: File[]): string | null => {
     if (!files.length) return 'At least one image is required';
+    let totalSize = 0;
     for (const file of files) {
       if (!file.type.startsWith('image/')) return `File "${file.name}" is not an image`;
       if (file.size > MAX_FILE_SIZE) return `File "${file.name}" exceeds 5MB limit`;
+      totalSize += file.size;
     }
+    if (totalSize > MAX_TOTAL_UPLOAD_SIZE) return 'Total images size exceeds 9.5MB';
     return null;
   };
 
@@ -193,11 +206,12 @@ const CreateJobForm: React.FC<{ onJobCreated?: () => void }> = ({ onJobCreated }
         formData.append('images', file);
       });
 
-      const response = await axios.post(`${API_BASE_URL}/api/jobs/`, formData, {
-        headers: {
-          Authorization: `Bearer ${session.user.accessToken}`,
-        },
-      });
+              const response = await axios.post(`/internal-api/api/jobs/`, formData, {
+          headers: {
+            Authorization: `Bearer ${session.user.accessToken}`,
+            'Content-Type': 'multipart/form-data',
+          },
+        });
 
       resetForm();
       triggerJobCreation();
@@ -381,6 +395,7 @@ const CreateJobForm: React.FC<{ onJobCreated?: () => void }> = ({ onJobCreated }
                 onFileSelect={(selectedFiles) => setFieldValue('files', selectedFiles)}
                 error={touched.files && typeof errors.files === 'string' ? errors.files : undefined}
                 disabled={isSubmitting}
+                maxFiles={3}
               />
             </div>
 

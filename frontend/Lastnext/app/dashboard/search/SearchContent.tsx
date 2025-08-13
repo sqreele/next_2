@@ -27,6 +27,7 @@ export default function SearchContent() {
   // Get auth token from session
   const { data: session } = useSession();
   const accessToken = session?.user?.accessToken;
+  const { selectedProperty } = useProperty();
 
   useEffect(() => {
     const fetchSearchResults = async () => {
@@ -81,7 +82,7 @@ export default function SearchContent() {
         // Fetch rooms with proper error handling
         let roomsData: Room[] = [];
         try {
-          const roomsRes = await fetch(`/api/rooms${selectedProperty ? `?property=${encodeURIComponent(selectedProperty)}` : ''}`, { headers });
+          const roomsRes = await fetch(`/internal-api/api/rooms${selectedProperty ? `/?property=${encodeURIComponent(selectedProperty)}` : '/'}`, { headers });
           if (roomsRes.ok) {
             roomsData = await roomsRes.json();
             // Ensure we have an array
@@ -109,7 +110,7 @@ export default function SearchContent() {
     };
     
     fetchSearchResults();
-  }, [query, accessToken]);
+  }, [query, accessToken, selectedProperty]);
 
   // Create filtered lists with proper null checks
   const filteredJobs = Array.isArray(jobs) ? jobs.filter(job => 
