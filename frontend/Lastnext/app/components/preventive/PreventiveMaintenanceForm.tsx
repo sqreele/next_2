@@ -213,7 +213,7 @@ const PreventiveMaintenanceForm: React.FC<PreventiveMaintenanceFormProps> = ({
   const fetchAvailableTopics = useCallback(async () => {
     setLoadingTopics(true);
     try {
-      const response = await apiClient.get<Topic[]>('/api/topics/');
+      const response = await apiClient.get<Topic[]>('/api/v1/topics/');
       setAvailableTopics(response.data);
     } catch (err: any) {
       console.error('Error fetching available topics:', err);
@@ -232,7 +232,7 @@ const PreventiveMaintenanceForm: React.FC<PreventiveMaintenanceFormProps> = ({
     setLoadingMachines(true);
     try {
       const params = { property_id: propertyId };
-      const response = await apiClient.get<MachineDetails[]>('/api/machines/', { params });
+      const response = await apiClient.get<MachineDetails[]>('/api/v1/machines/', { params });
       setAvailableMachines(response.data);
     } catch (err: any) {
       console.error('Error fetching available machines:', err);

@@ -14,7 +14,7 @@ export async function GET(request: NextRequest) {
 
     // Fetch topics from the external API
     const response = await fetch(
-      `${API_CONFIG.baseUrl}/api/topics/`,
+      `${API_CONFIG.baseUrl}/api/v1/topics/`,
       {
         headers: {
           'Authorization': `Bearer ${session.user.accessToken}`,

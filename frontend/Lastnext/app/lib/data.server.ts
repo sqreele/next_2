@@ -75,7 +75,7 @@ export async function fetchWithToken<T>(
     }
 
     if (!responseText.trim()) {
-      if (method === "GET" && absoluteUrl.includes("/api/jobs") && !absoluteUrl.includes("/my-jobs/")) {
+      if (method === "GET" && absoluteUrl.includes("/api/v1/jobs") && !absoluteUrl.includes("/my-jobs/")) {
         return [] as unknown as T;
       }
       throw new ApiError(204, "Received empty response from server");
@@ -108,7 +108,7 @@ export async function fetchJobsForProperty(
   accessToken?: string
 ): Promise<Job[]> {
   try {
-    const jobs = await fetchWithToken<Job[]>(`/api/jobs/?property=${propertyId}`, accessToken);
+    const jobs = await fetchWithToken<Job[]>(`/api/v1/jobs/?property=${propertyId}`, accessToken);
     console.log(`📋 Jobs fetched: { count: ${jobs.length} }`);
     const sanitizedJobs = sanitizeJobsData(jobs);
     return fixJobsImageUrls(sanitizedJobs);
@@ -119,14 +119,14 @@ export async function fetchJobsForProperty(
 }
 
 export async function fetchJobs(accessToken?: string): Promise<Job[]> {
-  const jobs = await fetchWithToken<Job[]>('/api/jobs/', accessToken);
+  const jobs = await fetchWithToken<Job[]>('/api/v1/jobs/', accessToken);
   const sanitizedJobs = sanitizeJobsData(jobs);
   return fixJobsImageUrls(sanitizedJobs);
 }
 
 export async function fetchJob(jobId: string, accessToken?: string): Promise<Job | null> {
   try {
-    const job = await fetchWithToken<Job>(`/api/jobs/${jobId}/`, accessToken);
+    const job = await fetchWithToken<Job>(`/api/v1/jobs/${jobId}/`, accessToken);
     const sanitizedJob = sanitizeJobData(job);
     return fixJobImageUrls(sanitizedJob);
   } catch (error) {
@@ -140,11 +140,11 @@ export async function updateJob(
   jobData: Partial<Job>,
   accessToken?: string
 ): Promise<Job> {
-  return fetchWithToken<Job>(`/api/jobs/${jobId}/`, accessToken, "PATCH", jobData);
+  return fetchWithToken<Job>(`/api/v1/jobs/${jobId}/`, accessToken, "PATCH", jobData);
 }
 
 export async function deleteJob(jobId: string, accessToken?: string): Promise<void> {
-  await fetchWithToken<void>(`/api/jobs/${jobId}/`, accessToken, "DELETE");
+  await fetchWithToken<void>(`/api/v1/jobs/${jobId}/`, accessToken, "DELETE");
 }
 
 export async function updateJobStatus(
@@ -152,11 +152,11 @@ export async function updateJobStatus(
   status: JobStatus,
   accessToken?: string
 ): Promise<Job> {
-  return fetchWithToken<Job>(`/api/jobs/${jobId}/`, accessToken, "PATCH", { status });
+  return fetchWithToken<Job>(`/api/v1/jobs/${jobId}/`, accessToken, "PATCH", { status });
 }
 
 export async function fetchMyJobs(accessToken?: string): Promise<Job[]> {
-  const jobs = await fetchWithToken<Job[]>('/api/jobs/my-jobs/', accessToken);
+  const jobs = await fetchWithToken<Job[]>('/api/v1/jobs/my-jobs/', accessToken);
   const sanitizedJobs = sanitizeJobsData(jobs);
   return fixJobsImageUrls(sanitizedJobs);
 }
@@ -171,7 +171,7 @@ export async function fetchRoom(roomId: string, accessToken?: string): Promise<R
 }
 
 export async function fetchJobsForRoom(roomId: string, accessToken?: string): Promise<Job[]> {
-  const jobs = await fetchWithToken<Job[]>(`/api/jobs/?room=${roomId}`, accessToken);
+  const jobs = await fetchWithToken<Job[]>(`/api/v1/jobs/?room=${roomId}`, accessToken);
   const sanitizedJobs = sanitizeJobsData(jobs);
   return fixJobsImageUrls(sanitizedJobs);
 }

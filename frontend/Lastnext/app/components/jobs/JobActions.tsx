@@ -97,7 +97,7 @@ export default function JobActions({
       setIsLoadingRooms(true);
       try {
         console.log('🔄 Fetching rooms for property:', selectedProperty);
-        const response = await fetch(`/api/rooms/?property=${selectedProperty}`);
+        const response = await fetch(`/api/v1/rooms/?property=${selectedProperty}`);
         if (response.ok) {
           const roomsData = await response.json();
           console.log('📋 Rooms fetched:', roomsData);

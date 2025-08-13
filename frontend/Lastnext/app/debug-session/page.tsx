@@ -19,7 +19,7 @@ export default function DebugSession() {
   // Test API call with session
   const testApiCall = async () => {
     try {
-      const response = await fetch('/api/rooms/?property=PB749146D');
+      const response = await fetch('/api/v1/rooms/?property=PB749146D');
       const data = await response.json();
       setApiTest({
         status: response.status,
@@ -131,7 +131,7 @@ export default function DebugSession() {
           <div><a href="/api/test-session" target="_blank" className="text-blue-600 hover:underline">Direct Session Test</a></div>
           <div><a href="/api/debug-full-auth" target="_blank" className="text-blue-600 hover:underline">Direct Full Auth Debug</a></div>
           <div><a href="/api/simple-debug" target="_blank" className="text-blue-600 hover:underline">Direct Simple Debug</a></div>
-          <div><a href="/api/rooms/?property=PB749146D" target="_blank" className="text-blue-600 hover:underline">Direct Rooms API Test</a></div>
+          <div><a href="/api/v1/rooms/?property=PB749146D" target="_blank" className="text-blue-600 hover:underline">Direct Rooms API Test</a></div>
         </div>
       </div>
     </div>

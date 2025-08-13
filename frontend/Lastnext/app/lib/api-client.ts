@@ -605,8 +605,8 @@ const handleSubmit = async (e: React.FormEvent) => {
   };
   
   const url = pmId 
-    ? `/api/preventive-maintenance/${pmId}/`
-    : '/api/preventive-maintenance/';
+    ? `/api/v1/preventive-maintenance/${pmId}/`
+    : '/api/v1/preventive-maintenance/';
   
   const result = await submitForm(
     url,

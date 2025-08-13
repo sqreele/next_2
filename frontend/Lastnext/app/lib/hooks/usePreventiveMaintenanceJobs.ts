@@ -93,7 +93,7 @@ export function usePreventiveMaintenanceJobs({
     
     try {
       // Try the API endpoint but handle errors gracefully
-      const pmStatusUrl = `/api/properties/${propertyId}/is_preventivemaintenance/`;
+      const pmStatusUrl = `/api/v1/properties/${propertyId}/is_preventivemaintenance/`;
       debug(`PM status API call to: ${pmStatusUrl}`);
       
       const response = await fetchData<PropertyPMStatus>(pmStatusUrl);

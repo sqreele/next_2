@@ -29,7 +29,7 @@ export const fetchJobsForProperty = async (propertyId: string): Promise<Job[]> =
   try {
     if (!propertyId) throw new Error('Property ID is required');
     // Use the generic fetchData from api-client
-    const response = await fetchData<Job[]>(`/api/jobs/?property=${propertyId}`);
+    const response = await fetchData<Job[]>(`/api/v1/jobs/?property=${propertyId}`);
     return response ?? []; // Return empty array if response is null/undefined
   } catch (error) {
     // Log the error but return empty array for graceful handling in UI
@@ -44,7 +44,7 @@ export const createJob = async (jobData: Partial<Job>): Promise<Job> => {
   try {
     if (!jobData) throw new Error('Job data is required');
     // Pass data type and expected return type to postData
-    return await postData<Job, Partial<Job>>('/api/jobs/', jobData);
+    return await postData<Job, Partial<Job>>('/api/v1/jobs/', jobData);
   } catch (error) {
     throw handleApiError(error); // Propagate structured error
   }
@@ -54,7 +54,7 @@ export const updateJob = async (jobId: string, jobData: Partial<Job>): Promise<J
   try {
     if (!jobId) throw new Error('Job ID is required');
     // Pass data type and expected return type to updateData
-    return await updateData<Job, Partial<Job>>(`/api/jobs/${jobId}/`, jobData);
+    return await updateData<Job, Partial<Job>>(`/api/v1/jobs/${jobId}/`, jobData);
   } catch (error) {
     throw handleApiError(error);
   }
@@ -64,7 +64,7 @@ export const deleteJob = async (jobId: string): Promise<void> => {
   try {
     if (!jobId) throw new Error('Job ID is required');
     // No type parameters needed if deleteData doesn't return specific content
-    await deleteData(`/api/jobs/${jobId}/`);
+    await deleteData(`/api/v1/jobs/${jobId}/`);
   } catch (error) {
     throw handleApiError(error);
   }
@@ -74,7 +74,7 @@ export const updateJobStatus = async (jobId: string, status: JobStatus): Promise
   try {
     if (!jobId) throw new Error('Job ID is required');
     // Pass data type and expected return type to patchData
-    return await patchData<Job, { status: JobStatus }>(`/api/jobs/${jobId}/`, { status });
+    return await patchData<Job, { status: JobStatus }>(`/api/v1/jobs/${jobId}/`, { status });
   } catch (error) {
     throw handleApiError(error);
   }
@@ -89,7 +89,7 @@ export const uploadJobImage = async (jobId: string, imageFile: File): Promise<{ 
 
   try {
     // Assuming apiClient is an Axios instance configured for auth
-    const response = await apiClient.post(`/api/jobs/${jobId}/images/`, formData, {
+    const response = await apiClient.post(`/api/v1/jobs/${jobId}/images/`, formData, {
       headers: {
         'Content-Type': 'multipart/form-data',
         // Auth header should be added by apiClient interceptor
@@ -136,7 +136,7 @@ if (filters.search) params.search = filters.search;
       count: number;
       // Add other potential pagination fields like 'next', 'previous' if needed
     };
-    const response = await fetchData<SearchJobsResponse>(`/api/jobs/?${queryString}`);
+    const response = await fetchData<SearchJobsResponse>(`/api/v1/jobs/?${queryString}`);
 
     return {
       jobs: response?.results ?? [],
@@ -153,7 +153,7 @@ if (filters.search) params.search = filters.search;
 
 export const fetchJobs = async (): Promise<Job[]> => {
   try {
-    const response = await fetchData<Job[]>("/api/jobs/");
+    const response = await fetchData<Job[]>("/api/v1/jobs/");
     return response ?? [];
   } catch (error) {
     console.error("Error fetching all jobs:", error);
@@ -165,7 +165,7 @@ export const fetchJobs = async (): Promise<Job[]> => {
 export const fetchJob = async (jobId: string): Promise<Job | null> => {
   try {
     if (!jobId) throw new Error('Job ID is required');
-    const response = await fetchData<Job>(`/api/jobs/${jobId}/`);
+    const response = await fetchData<Job>(`/api/v1/jobs/${jobId}/`);
     return response ?? null;
   } catch (error) {
     console.error(`Error fetching job ${jobId}:`, error);
@@ -179,7 +179,7 @@ export const fetchJob = async (jobId: string): Promise<Job | null> => {
 
 export const fetchProperties = async (): Promise<Property[]> => {
     try {
-        const response = await fetchData<Property[]>('/api/properties/');
+        const response = await fetchData<Property[]>('/api/v1/properties/');
         return response ?? [];
     } catch (error) {
         console.error('Error fetching properties:', error);
@@ -190,7 +190,7 @@ export const fetchProperties = async (): Promise<Property[]> => {
 export const fetchProperty = async (propertyId: string): Promise<Property | null> => {
     try {
         if (!propertyId) throw new Error('Property ID is required');
-        return await fetchData<Property>(`/api/properties/${propertyId}/`);
+        return await fetchData<Property>(`/api/v1/properties/${propertyId}/`);
     } catch (error) {
         console.error(`Error fetching property ${propertyId}:`, error);
         return null;
@@ -202,7 +202,7 @@ export const fetchProperty = async (propertyId: string): Promise<Property | null
 
 export const fetchTopics = async (): Promise<Topic[]> => {
   try {
-    const response = await fetchData<Topic[]>('/api/topics/');
+    const response = await fetchData<Topic[]>('/api/v1/topics/');
     return response ?? [];
   } catch (error) {
     console.error('Error fetching topics:', error);
@@ -213,7 +213,7 @@ export const fetchTopics = async (): Promise<Topic[]> => {
 export const fetchRooms = async (propertyId: string): Promise<Room[]> => {
   try {
     if (!propertyId) throw new Error('Property ID is required');
-    const response = await fetchData<Room[]>(`/api/rooms/?property=${propertyId}`);
+    const response = await fetchData<Room[]>(`/api/v1/rooms/?property=${propertyId}`);
     return response ?? [];
   } catch (error) {
     console.error(`Error fetching rooms for property ${propertyId}:`, error);
@@ -224,7 +224,7 @@ export const fetchRooms = async (propertyId: string): Promise<Room[]> => {
 export const fetchRoom = async (roomId: string): Promise<Room | null> => {
     try {
         if (!roomId) throw new Error('Room ID is required');
-        return await fetchData<Room>(`/api/rooms/${roomId}/`);
+        return await fetchData<Room>(`/api/v1/rooms/${roomId}/`);
     } catch (error) {
         console.error(`Error fetching room ${roomId}:`, error);
         return null;
@@ -274,7 +274,7 @@ export const fetchPreventiveMaintenanceJobs = async (options?: {
     if (options?.status) params.append('status', options.status);
     if (options?.limit) params.append('limit', options.limit.toString());
 
-    const response = await fetchData<Job[]>(`/api/jobs/?${params.toString()}`);
+    const response = await fetchData<Job[]>(`/api/v1/jobs/?${params.toString()}`);
     return response ?? [];
   } catch (error) {
     throw handleApiError(error);

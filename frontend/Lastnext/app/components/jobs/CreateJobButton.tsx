@@ -154,8 +154,8 @@ const CreateJobButton: React.FC<CreateJobButtonProps> = ({ propertyId, onJobCrea
       // Fetch rooms *for the specific property* and all topics
       const [roomsResponse, topicsResponse] = await Promise.all([
         // Update rooms URL to filter by property
-        axiosInstance.get(`/api/rooms/?property=${currentPropertyId}`, { headers }),
-        axiosInstance.get('/api/topics/', { headers }) // Topics likely aren't property-specific
+        axiosInstance.get(`/api/v1/rooms/?property=${currentPropertyId}`, { headers }),
+        axiosInstance.get('/api/v1/topics/', { headers }) // Topics likely aren't property-specific
       ]);
       console.log(`Workspaceed rooms for property ${currentPropertyId}:`, roomsResponse.data);
       console.log('Fetched topics:', topicsResponse.data);

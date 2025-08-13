@@ -17,13 +17,13 @@ export const API_CONFIG = {
   endpoints: {
     token: '/api/token/',
     tokenRefresh: '/api/token/refresh/',
-    userProfile: '/api/user-profiles/',
-    properties: '/api/properties/',
-    rooms: '/api/rooms/',
-    jobs: '/api/jobs/',
-    topics: '/api/topics/',
-    machines: '/api/machines/',
-    preventiveMaintenance: '/api/preventive-maintenance/',
+    userProfile: '/api/v1/user-profiles/',
+    properties: '/api/v1/properties/',
+    rooms: '/api/v1/rooms/',
+    jobs: '/api/v1/jobs/',
+    topics: '/api/v1/topics/',
+    machines: '/api/v1/machines/',
+    preventiveMaintenance: '/api/v1/preventive-maintenance/',
   }
 };
 
